@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DTLC - Bento Dashboard</title>
+  <!-- 1. Shared base styles (variables, nav, logo, spin) -->
+  <link rel="stylesheet" href="../gdshared.css">
+  <!-- 2. Dashboard-specific styles -->
+  <link rel="stylesheet" href="gdtrangchu.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="dtlc-wrapper">
+    <div class="app-container">
+
+      <!-- ======== TOP NAV ======== -->
+      <nav class="top-nav">
+        <div class="logo">
+          <div class="spin-wrap">
+            <i class="fas fa-circle-notch spin-fast"></i>
+            <i class="fas fa-circle-notch spin-slow"></i>
+          </div>
+          <span>DTLC</span>
+        </div>
+
+        <div class="nav-links">
+          <a href="trangchu.html" class="active">Dashboard</a>
+          <a href="health.html">Health</a>
+          <a href="#">Study Hub</a>
+          <a href="#">Devices</a>
+          <a href="#">Projects</a>
+          <a href="#">Calendar</a>
+        </div>
+
+        <div class="nav-actions">
+          <button class="btn-icon btn-text"><i class="fas fa-cog"></i> Settings</button>
+          <button class="btn-icon notif-btn">
+            <i class="far fa-bell"></i>
+          </button>
+          <button class="btn-icon"><i class="far fa-user"></i></button>
+        </div>
+      </nav>
+
+      <!-- ======== HEADER STATS ======== -->
+      <header class="hero-header">
+        <h1>Welcome in, Toàn</h1>
+
+        <div class="stats-overview">
+          <div class="progress-group">
+            <div class="prog-item">
+              <span>Energy</span>
+              <div class="prog-bar dark"><div style="width: 85%">85%</div></div>
+            </div>
+            <div class="prog-item">
+              <span>IELTS Target</span>
+              <div class="prog-bar yellow"><div style="width: 50%">5.0</div></div>
+            </div>
+            <div class="prog-item">
+              <span>Code Focus</span>
+              <div class="prog-bar light"><div style="width: 70%">70%</div></div>
+            </div>
+          </div>
+
+          <div class="number-group">
+            <div class="num-box">
+              <div class="num-val">72</div>
+              <p>Heart Rate (bpm)</p>
+            </div>
+            <div class="num-box">
+              <div class="num-val">12</div>
+              <p>Tasks Done</p>
+            </div>
+            <div class="num-box">
+              <div class="num-val">8</div>
+              <p>Commits</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ======== BENTO LAYOUT ======== -->
+      <main class="bento-layout">
+
+        <!-- CỘT TRÁI: 3D Profile & Devices -->
+        <section class="bento-col col-left">
+
+          <div class="bento-card profile-3d-card">
+            <div class="canvas-placeholder">
+              <span>[ Canvas Three.js Area ]</span>
+            </div>
+            <div class="profile-tag">
+              <h3>Trương Văn Toàn</h3>
+              <p>Automotive Software Eng.</p>
+            </div>
+          </div>
+
+          <div class="bento-card menu-card">
+            <div class="menu-item">
+              <div class="menu-head">
+                <span>Active Devices</span>
+                <i class="fas fa-chevron-up"></i>
+              </div>
+              <div class="menu-body">
+                <div class="device-row">
+                  <i class="fas fa-laptop dev-icon"></i>
+                  <div>
+                    <h4>ASUS TUF F15</h4>
+                    <p>Connected</p>
+                  </div>
+                </div>
+                <div class="device-row">
+                  <i class="fas fa-mobile-alt dev-icon"></i>
+                  <div>
+                    <h4>iPhone 14 Pro</h4>
+                    <p>Synced</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="menu-item border-top">
+              <div class="menu-head">
+                <span>IELTS Study Plan</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CỘT GIỮA: Biểu đồ & Lịch -->
+        <section class="bento-col col-center">
+          <div class="top-row">
+            <div class="bento-card progress-card">
+              <div class="card-title">
+                <h3>Focus Progress</h3>
+                <button class="icon-btn"><i class="fas fa-arrow-up right-up"></i></button>
+              </div>
+              <div class="main-stat">6.1 h <span>Code Time<br>this week</span></div>
+              <div class="chart-bars">
+                <div class="bar" style="height: 30%"></div>
+                <div class="bar" style="height: 60%"></div>
+                <div class="bar" style="height: 40%"></div>
+                <div class="bar active" style="height: 90%"><span class="tooltip">5h 23m</span></div>
+                <div class="bar" style="height: 50%"></div>
+                <div class="bar" style="height: 20%"></div>
+              </div>
+            </div>
+
+            <div class="bento-card tracker-card">
+              <div class="card-title">
+                <h3>Time Tracker</h3>
+                <button class="icon-btn"><i class="fas fa-arrow-up right-up"></i></button>
+              </div>
+              <div class="timer-ring">
+                <h2>02:35</h2>
+              </div>
+              <div class="timer-actions">
+                <button><i class="fas fa-play"></i></button>
+                <button><i class="fas fa-pause"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card calendar-card">
+            <div class="cal-nav">
+              <span>May</span>
+              <h4>June 2026</h4>
+              <span>July</span>
+            </div>
+            <div class="cal-week">
+              <div>Mon<br>22</div>
+              <div>Tue<br>23</div>
+              <div>Wed<br>24</div>
+              <div class="active">Thu<br>25</div>
+              <div>Fri<br>26</div>
+              <div>Sat<br>27</div>
+            </div>
+            <div class="cal-events">
+              <div class="event-line">
+                <span class="time">15:00</span>
+                <div class="event-box dark">Java Object Oriented<br><small>Review inheritance</small></div>
+              </div>
+              <div class="event-line">
+                <span class="time">17:30</span>
+                <div class="spacer"></div>
+                <div class="event-box light">Badminton Match<br><small>Sports Center</small></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CỘT PHẢI: Mục tiêu & Tasks -->
+        <section class="bento-col col-right">
+          <div class="bento-card target-card">
+            <div class="target-head">
+              <h3>Daily Target</h3>
+              <h2>45%</h2>
+            </div>
+            <div class="target-bars">
+              <div class="t-bar yellow" style="width: 45%">Coding</div>
+              <div class="t-bar dark"   style="width: 30%"></div>
+              <div class="t-bar gray"   style="width: 25%"></div>
+            </div>
+          </div>
+
+          <div class="bento-card tasks-card dark-mode">
+            <div class="task-head">
+              <h3>Active Tasks</h3>
+              <h2>2/5</h2>
+            </div>
+            <div class="task-list">
+              <div class="task-row done">
+                <div class="t-icon"><i class="fas fa-database"></i></div>
+                <div class="t-text">
+                  <h4>Update SQL Cert</h4>
+                  <p>trustServerCertificate=true</p>
+                </div>
+                <i class="fas fa-check-circle check-icon"></i>
+              </div>
+              <div class="task-row done">
+                <div class="t-icon"><i class="fas fa-cubes"></i></div>
+                <div class="t-text">
+                  <h4>3D Showroom UI</h4>
+                  <p>Load .glb models</p>
+                </div>
+                <i class="fas fa-check-circle check-icon"></i>
+              </div>
+              <div class="task-row">
+                <div class="t-icon"><i class="fas fa-headphones"></i></div>
+                <div class="t-text">
+                  <h4>IELTS Listening 5.0</h4>
+                  <p>Section 1 & 2</p>
+                </div>
+                <div class="empty-circle"></div>
+              </div>
+              <div class="task-row">
+                <div class="t-icon"><i class="fas fa-leaf"></i></div>
+                <div class="t-text">
+                  <h4>Spring Boot API</h4>
+                  <p>CRUD controllers</p>
+                </div>
+                <div class="empty-circle"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="jstrangchu.js"></script>
+</body>
+</html>

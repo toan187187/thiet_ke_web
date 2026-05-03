@@ -1,0 +1,329 @@
+/* ============================================================
+   DTLC — Styleofhealth.css
+   Chỉ chứa styles riêng của trang Health.
+   Require: gdshared.css phải được import trước.
+   ============================================================ */
+
+/* Health page: có thể scroll */
+html, body {
+  min-height: 100%;
+}
+
+/* ── APP WRAPPER ── */
+.body-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 40px 32px;
+  /* Không overflow:hidden → cho phép scroll khi nội dung dài */
+}
+
+/* ── HEALTH HEADER ── */
+.health-header {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.header-left { flex: 0 0 auto; }
+
+.page-label {
+  font-size: 0.78rem;
+  color: var(--text-gray);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+/* Đồng bộ h1 với dashboard (2.2rem) */
+.health-header h1 {
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.header-sub {
+  font-size: 0.88rem;
+  color: var(--text-gray);
+  margin-top: 4px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.status-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.status-tag.good { background: #dcfce7; color: #166534; }
+
+/* Score Ring */
+.score-ring-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.score-ring { display: block; }
+
+.score-arc {
+  stroke-dashoffset: 314;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.score-ring-wrap:hover .score-arc { stroke-dashoffset: 45; }
+
+.score-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+  text-align: center;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.score-num  { font-size: 1.8rem; font-weight: 600; color: var(--text-dark); letter-spacing: -0.02em; }
+.score-sub  { font-size: 0.75rem; color: var(--text-gray); }
+.score-title { font-size: 0.75rem; color: var(--text-gray); margin-top: 4px; font-weight: 500; letter-spacing: -0.01em; }
+
+/* Quick stats pills */
+.quick-stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.qs-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  padding: 10px 16px;
+  flex: 1;
+  min-width: 120px;
+}
+
+.qs-pill i  { font-size: 1.1rem; color: var(--text-gray); width: 20px; text-align: center; }
+.qs-val     { display: block; font-size: 1.2rem; font-weight: 600; line-height: 1; letter-spacing: -0.01em; }
+.qs-pill small { font-size: 0.7rem; color: var(--text-gray); margin-top: 2px; display: block; font-weight: 400; }
+
+/* ── BENTO GRID ── */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 14px;
+  flex: 1;
+}
+
+.grid-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── BASE CARD ── */
+.bento-card {
+  background: var(--card-white);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  animation: fadeUp 0.5s ease both;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Card typography */
+.card-head  { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; font-weight: 500; }
+.card-label { font-size: 0.78rem; font-weight: 600; color: var(--text-gray); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 4px; }
+.card-label i { margin-right: 5px; }
+.card-title { font-size: 0.95rem; font-weight: 500; color: var(--text-dark); letter-spacing: -0.01em; }
+.card-note  { font-size: 0.73rem; margin-top: 6px; display: flex; align-items: center; gap: 5px; font-weight: 500; letter-spacing: -0.01em; }
+.good-note  { color: var(--color-good); }
+.warn-note  { color: var(--color-warn); }
+.good-text  { color: var(--color-good); font-weight: 600; }
+
+.vital-big { font-size: 2.4rem; font-weight: 600; line-height: 1; color: var(--text-dark); letter-spacing: -0.02em; }
+.vital-big span { font-size: 1rem; font-weight: 400; color: var(--text-gray); margin-left: 2px; }
+.vital-mid { font-size: 1.6rem; font-weight: 600; line-height: 1; letter-spacing: -0.01em; }
+.vital-mid span { font-size: 0.9rem; color: var(--text-gray); }
+
+/* ── HEART RATE CARD ── */
+.vital-dot  { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; }
+.pulse-dot  { background: var(--color-heart); animation: pulseDot 1.2s ease infinite; }
+
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.5); }
+  50%       { box-shadow: 0 0 0 8px rgba(239,68,68,0); }
+}
+
+.pulse-svg  { width: 100%; height: 55px; margin: 10px 0 8px; overflow: visible; }
+.pulse-line { stroke-dasharray: 600; stroke-dashoffset: 600; animation: drawLine 1.5s ease forwards 0.3s; }
+
+@keyframes drawLine { to { stroke-dashoffset: 0; } }
+
+.hr-range { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-gray); font-weight: 400; letter-spacing: -0.01em; }
+.hr-range b { color: var(--text-dark); font-weight: 600; }
+
+/* ── SpO2 CARD ── */
+.spo2-row    { display: flex; align-items: center; gap: 16px; margin: 8px 0; }
+.spo2-bar-wrap { flex: 1; }
+.spo2-bar    { height: 8px; background: #e8f4fd; border-radius: 4px; position: relative; margin-bottom: 4px; }
+.spo2-fill   { height: 100%; background: var(--color-spo2); border-radius: 4px; }
+.spo2-thumb  { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 14px; height: 14px; background: var(--color-spo2); border-radius: 50%; border: 2px solid white; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+.spo2-labels { display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--text-gray); }
+
+/* ── TWO MINI VITALS ── */
+.two-mini    { display: flex; gap: 0; }
+.mini-vital  { flex: 1; padding: 2px 6px; }
+.mini-divider{ width: 1px; background: #f0f0f0; margin: 4px 0; }
+.stress-dots { display: flex; gap: 6px; margin-top: 8px; }
+.sdot        { width: 10px; height: 10px; border-radius: 50%; background: #e0e0e0; }
+.sdot.active { background: var(--color-good); }
+
+/* ── HYDRATION CARD ── */
+.hydration-ring { position: relative; display: flex; align-items: center; justify-content: center; }
+.hydration-ring span { position: absolute; font-size: 0.85rem; font-weight: 600; color: var(--color-spo2); }
+.hydration-arc { stroke-dashoffset: 201; transition: stroke-dashoffset 1.2s ease; }
+
+.water-glasses { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+.glass {
+  width: 22px; height: 28px;
+  border: 1.5px solid #d1e9f5;
+  border-radius: 0 0 5px 5px;
+  border-top: none;
+  background: #f0f9ff;
+  cursor: pointer;
+  transition: background 0.3s;
+  position: relative;
+}
+.glass::before { content: ''; position: absolute; top: -4px; left: -1px; right: -1px; height: 4px; background: #d1e9f5; border-radius: 2px 2px 0 0; }
+.glass.filled { background: var(--color-spo2); border-color: #0ea5e9; }
+.glass.filled::before { background: #0ea5e9; }
+
+/* ── SLEEP CARD ── */
+.sleep-card .card-head { margin-bottom: 10px; }
+.sleep-legend { display: flex; gap: 12px; font-size: 0.75rem; color: var(--text-gray); flex-shrink: 0; font-weight: 400; letter-spacing: -0.01em; }
+.sleep-legend span { display: flex; align-items: center; gap: 5px; }
+.leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+
+.chart-wrap  { width: 100%; overflow: hidden; }
+.sleep-chart { width: 100%; display: block; }
+.hrv-chart   { width: 100%; display: block; }
+
+.sleep-bar  { opacity: 0.85; transition: opacity 0.2s; }
+.sleep-bar:hover { opacity: 1; }
+.today-bar  { filter: drop-shadow(0 2px 6px rgba(99,102,241,0.3)); }
+.grid-line  { stroke: #f0f0f0; stroke-width: 1; }
+.axis-label { fill: #aaa; font-size: 10px; font-family: 'Poppins', sans-serif; }
+.today-label{ fill: #6366f1; font-weight: 600; }
+
+.sleep-stats { display: flex; gap: 16px; margin-top: 14px; flex-wrap: wrap; border-top: 1px dashed #f0f0f0; padding-top: 12px; }
+.sleep-stat  { display: flex; flex-direction: column; }
+.ss-val      { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+.ss-lab      { font-size: 0.7rem; color: var(--text-gray); margin-top: 1px; font-weight: 400; }
+
+/* ── HRV CARD ── */
+.hrv-badge   { font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; letter-spacing: -0.01em; }
+.good-badge  { background: #dcfce7; color: #166534; }
+.hrv-area    { fill: url(#hrv-grad); }
+.hrv-line    { fill: none; stroke: var(--color-hrv); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawLine 2s ease forwards 0.5s; }
+.hrv-dot     { animation: hrv-pulse 2s ease infinite 2.5s; }
+
+@keyframes hrv-pulse {
+  0%, 100% { r: 5; }
+  50%       { r: 7; }
+}
+
+.hrv-ring { animation: hrv-ring 2s ease infinite 2.5s; }
+
+@keyframes hrv-ring {
+  0%   { r: 8;  opacity: 0.5; }
+  100% { r: 18; opacity: 0; }
+}
+
+.hrv-summary { display: flex; gap: 16px; margin-top: 14px; border-top: 1px dashed #f0f0f0; padding-top: 12px; }
+.hrv-stat span { display: block; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+.hrv-stat small { font-size: 0.7rem; color: var(--text-gray); font-weight: 400; }
+
+/* ── NUTRITION CARD ── */
+.cal-badge  { background: #fef9c3; color: #854d0e; font-size: 0.78rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+.macro-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.macro-info { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 5px; }
+.macro-val  { font-weight: 600; letter-spacing: -0.01em; }
+.macro-val small { font-weight: 400; color: var(--text-gray); }
+.macro-bar  { height: 7px; background: #f0f0f0; border-radius: 4px; overflow: hidden; }
+.macro-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+.macro-fill.protein { background: #6366f1; }
+.macro-fill.carbs   { background: #f59e0b; }
+.macro-fill.fat     { background: #ef4444; }
+.macro-fill.fiber   { background: #22c55e; }
+
+.meal-log  { display: flex; flex-direction: column; gap: 6px; border-top: 1px dashed #f0f0f0; padding-top: 12px; }
+.meal-item { display: flex; align-items: center; gap: 10px; font-size: 0.78rem; }
+.meal-time { color: var(--text-gray); width: 36px; flex-shrink: 0; font-weight: 500; }
+.meal-item span:nth-child(2) { flex: 1; }
+.meal-kcal  { font-weight: 600; color: var(--text-dark); }
+.meal-item.pending { opacity: 0.45; }
+
+/* ── ACTIVITY RINGS ── */
+.rings-wrap { display: flex; align-items: center; gap: 18px; margin-top: 10px; }
+.rings-svg  { flex-shrink: 0; }
+.ring-arc   { stroke-dashoffset: 400; transition: stroke-dashoffset 1.4s cubic-bezier(0.4,0,0.2,1) 0.3s; }
+.ring-center-label { fill: var(--text-gray); font-size: 12px; font-family: 'Poppins', sans-serif; }
+.ring-center-val   { fill: var(--text-dark); font-size: 14px; font-weight: 600; font-family: 'Poppins', sans-serif; }
+
+.ring-legend { display: flex; flex-direction: column; gap: 12px; }
+.rl-item     { display: flex; align-items: flex-start; gap: 10px; }
+.rl-dot      { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin-top: 3px; }
+.rl-item b   { display: block; font-size: 0.82rem; font-weight: 600; }
+.rl-item small { font-size: 0.7rem; color: var(--text-gray); }
+
+/* ── HEALTH EVENTS CARD ── */
+.health-events { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.he-item  { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 14px; background: #fafafa; }
+.he-icon  { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+.he-info  { flex: 1; }
+.he-info h4 { font-size: 0.82rem; font-weight: 600; }
+.he-info p  { font-size: 0.7rem; color: var(--text-gray); margin-top: 1px; }
+.he-tag   { font-size: 0.68rem; font-weight: 600; padding: 3px 8px; border-radius: 10px; background: #f0f0f0; color: var(--text-gray); }
+.today-tag { background: #fef9c3; color: #854d0e; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .bento-grid { grid-template-columns: 1fr 1.6fr; }
+  .col-right { display: none; }
+}
+
+@media (max-width: 780px) {
+  .bento-grid { grid-template-columns: 1fr; }
+  .quick-stats { gap: 8px; }
+  .app-container { padding: 20px; }
+}
