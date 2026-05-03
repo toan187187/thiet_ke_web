@@ -1,9 +1,3 @@
-/* ============================================================
-   DTLC — gdshared.css
-   Styles dùng chung cho toàn bộ ứng dụng.
-   Import file này TRƯỚC các file CSS riêng của từng trang.
-   ============================================================ */
-
 /* ── 1. CSS VARIABLES (nguồn sự thật duy nhất) ── */
 :root {
   /* Background */

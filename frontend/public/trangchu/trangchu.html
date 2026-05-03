@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DTLC - Bento Dashboard</title>
-  <!-- 1. Shared base styles (variables, nav, logo, spin) -->
   <link rel="stylesheet" href="../gdshared.css">
-  <!-- 2. Dashboard-specific styles -->
   <link rel="stylesheet" href="gdtrangchu.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -14,66 +12,67 @@
 <body>
 
   <div class="dtlc-wrapper">
+    
+    <!-- ======== SIDEBAR (Mới chuyển từ Top Nav) ======== -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="spin-wrap">
+          <i class="fas fa-circle-notch spin-fast"></i>
+          <i class="fas fa-circle-notch spin-slow"></i>
+        </div>
+        <span>DTLC</span>
+      </div>
+
+      <div class="nav-links">
+        <a href="trangchu.html" class="active"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a href="health.html"><i class="far fa-heart"></i> Health</a>
+        <a href="#"><i class="fas fa-graduation-cap"></i> Study Hub</a>
+        <a href="#"><i class="fas fa-laptop"></i> Devices</a>
+        <a href="#"><i class="far fa-check-square"></i> Projects</a>
+        <a href="#"><i class="far fa-calendar-alt"></i> Calendar</a>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="#" class="bottom-link"><i class="fas fa-cog"></i> Settings</a>
+        <a href="#" class="bottom-link"><i class="far fa-bell"></i> Notifications</a>
+        <div class="user-profile-mini">
+          <div class="avatar-circle"><i class="fas fa-user"></i></div>
+          <div class="user-info">
+            <h4>Toàn</h4>
+            <span>View Profile</span>
+          </div>
+          <i class="fas fa-chevron-right arrow-icon"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======== MAIN CONTENT ======== -->
     <div class="app-container">
 
-      <!-- ======== TOP NAV ======== -->
-      <nav class="top-nav">
-        <div class="logo">
-          <div class="spin-wrap">
-            <i class="fas fa-circle-notch spin-fast"></i>
-            <i class="fas fa-circle-notch spin-slow"></i>
-          </div>
-          <span>DTLC</span>
-        </div>
-
-        <div class="nav-links">
-          <a href="trangchu.html" class="active">Dashboard</a>
-          <a href="health.html">Health</a>
-          <a href="#">Study Hub</a>
-          <a href="#">Devices</a>
-          <a href="#">Projects</a>
-          <a href="#">Calendar</a>
-        </div>
-
-        <div class="nav-actions">
-          <button class="btn-icon btn-text"><i class="fas fa-cog"></i> Settings</button>
-          <button class="btn-icon notif-btn">
-            <i class="far fa-bell"></i>
-          </button>
-          <button class="btn-icon"><i class="far fa-user"></i></button>
-        </div>
-      </nav>
-
-      <!-- ======== HEADER STATS ======== -->
+      <!-- ======== HEADER ======== -->
       <header class="hero-header">
-        <h1>Welcome in, Toàn</h1>
-
-        <div class="stats-overview">
-          <div class="progress-group">
-            <div class="prog-item">
-              <span>Energy</span>
-              <div class="prog-bar dark"><div style="width: 85%">85%</div></div>
-            </div>
-            <div class="prog-item">
-              <span>IELTS Target</span>
-              <div class="prog-bar yellow"><div style="width: 50%">5.0</div></div>
-            </div>
-            <div class="prog-item">
-              <span>Code Focus</span>
-              <div class="prog-bar light"><div style="width: 70%">70%</div></div>
-            </div>
-          </div>
-
-          <div class="number-group">
-            <div class="num-box">
+        <div class="header-text">
+          <h1>Welcome back, Toàn 👋</h1>
+          <p>Let's focus and achieve your goals today.</p>
+        </div>
+        <div class="number-group">
+          <div class="num-box">
+            <i class="far fa-heart box-icon"></i>
+            <div>
               <div class="num-val">72</div>
               <p>Heart Rate (bpm)</p>
             </div>
-            <div class="num-box">
+          </div>
+          <div class="num-box">
+            <i class="far fa-check-square box-icon"></i>
+            <div>
               <div class="num-val">12</div>
               <p>Tasks Done</p>
             </div>
-            <div class="num-box">
+          </div>
+          <div class="num-box">
+            <i class="fas fa-code-branch box-icon"></i>
+            <div>
               <div class="num-val">8</div>
               <p>Commits</p>
             </div>
@@ -81,15 +80,39 @@
         </div>
       </header>
 
+      <!-- ======== PROGRESS OVERVIEW (Chuyển thành hàng ngang) ======== -->
+      <div class="progress-overview-row">
+        <div class="prog-item">
+          <div class="prog-label">
+            <span>Energy</span>
+            <span>85%</span>
+          </div>
+          <div class="prog-bar dark"><div style="width: 85%"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label">
+            <span>IELTS Target</span>
+            <span>6.0</span>
+          </div>
+          <div class="prog-bar yellow"><div style="width: 50%"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-label">
+            <span>Code Focus</span>
+            <span>70%</span>
+          </div>
+          <div class="prog-bar light"><div style="width: 70%"></div></div>
+        </div>
+      </div>
+
       <!-- ======== BENTO LAYOUT ======== -->
       <main class="bento-layout">
 
-        <!-- CỘT TRÁI: 3D Profile & Devices -->
+        <!-- CỘT TRÁI: Profile & Devices -->
         <section class="bento-col col-left">
-
           <div class="bento-card profile-3d-card">
             <div class="canvas-placeholder">
-              <span>[ Canvas Three.js Area ]</span>
+              <i class="far fa-image" style="font-size: 2rem;"></i>
             </div>
             <div class="profile-tag">
               <h3>Trương Văn Toàn</h3>
@@ -108,20 +131,20 @@
                   <i class="fas fa-laptop dev-icon"></i>
                   <div>
                     <h4>ASUS TUF F15</h4>
-                    <p>Connected</p>
+                    <p style="color: #4CAF50;">● Connected</p>
                   </div>
                 </div>
                 <div class="device-row">
                   <i class="fas fa-mobile-alt dev-icon"></i>
                   <div>
                     <h4>iPhone 14 Pro</h4>
-                    <p>Synced</p>
+                    <p style="color: #4CAF50;">● Synced</p>
                   </div>
                 </div>
               </div>
             </div>
             <div class="menu-item border-top">
-              <div class="menu-head">
+              <div class="menu-head" style="margin-top: 10px;">
                 <span>IELTS Study Plan</span>
                 <i class="fas fa-chevron-down"></i>
               </div>
@@ -129,15 +152,16 @@
           </div>
         </section>
 
-        <!-- CỘT GIỮA: Biểu đồ & Lịch -->
+        <!-- CỘT GIỮA: Focus, Tracker & Schedule -->
         <section class="bento-col col-center">
-          <div class="top-row">
+          <!-- Hàng trên của cột giữa -->
+          <div class="center-top-row">
             <div class="bento-card progress-card">
               <div class="card-title">
                 <h3>Focus Progress</h3>
                 <button class="icon-btn"><i class="fas fa-arrow-up right-up"></i></button>
               </div>
-              <div class="main-stat">6.1 h <span>Code Time<br>this week</span></div>
+              <div class="main-stat">6.1 h <br><span>Code Time<br>this week</span></div>
               <div class="chart-bars">
                 <div class="bar" style="height: 30%"></div>
                 <div class="bar" style="height: 60%"></div>
@@ -149,7 +173,7 @@
             </div>
 
             <div class="bento-card tracker-card">
-              <div class="card-title">
+              <div class="card-title" style="width: 100%;">
                 <h3>Time Tracker</h3>
                 <button class="icon-btn"><i class="fas fa-arrow-up right-up"></i></button>
               </div>
@@ -163,19 +187,28 @@
             </div>
           </div>
 
-          <div class="bento-card calendar-card">
+          <!-- Hàng dưới của cột giữa (Lịch) -->
+          <div class="bento-card calendar-card" style="flex: 1;">
             <div class="cal-nav">
-              <span>May</span>
-              <h4>June 2026</h4>
-              <span>July</span>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <i class="far fa-calendar-alt"></i>
+                <h3 style="font-size: 1rem; font-weight: 600;">Schedule</h3>
+              </div>
+              <div style="display: flex; align-items: center; gap: 15px;">
+                <i class="fas fa-chevron-left" style="font-size: 0.8rem; cursor: pointer;"></i>
+                <h4>June 2026</h4>
+                <i class="fas fa-chevron-right" style="font-size: 0.8rem; cursor: pointer;"></i>
+              </div>
+              <button style="border: 1px solid #e0e0e0; background: transparent; padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; cursor: pointer;">View Calendar</button>
             </div>
             <div class="cal-week">
-              <div>Mon<br>22</div>
-              <div>Tue<br>23</div>
-              <div>Wed<br>24</div>
-              <div class="active">Thu<br>25</div>
-              <div>Fri<br>26</div>
-              <div>Sat<br>27</div>
+              <div class="cal-day"><span>Mon</span><span class="date-num">22</span></div>
+              <div class="cal-day"><span>Tue</span><span class="date-num">23</span></div>
+              <div class="cal-day"><span>Wed</span><span class="date-num">24</span></div>
+              <div class="cal-day active"><span>Thu</span><span class="date-num">25</span></div>
+              <div class="cal-day"><span>Fri</span><span class="date-num">26</span></div>
+              <div class="cal-day"><span>Sat</span><span class="date-num">27</span></div>
+              <div class="cal-day"><span>Sun</span><span class="date-num">28</span></div>
             </div>
             <div class="cal-events">
               <div class="event-line">
@@ -184,14 +217,13 @@
               </div>
               <div class="event-line">
                 <span class="time">17:30</span>
-                <div class="spacer"></div>
                 <div class="event-box light">Badminton Match<br><small>Sports Center</small></div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- CỘT PHẢI: Mục tiêu & Tasks -->
+        <!-- CỘT PHẢI: Target & Tasks -->
         <section class="bento-col col-right">
           <div class="bento-card target-card">
             <div class="target-head">
@@ -199,7 +231,7 @@
               <h2>45%</h2>
             </div>
             <div class="target-bars">
-              <div class="t-bar yellow" style="width: 45%">Coding</div>
+              <div class="t-bar yellow" style="width: 45%; color: transparent;">Coding</div>
               <div class="t-bar dark"   style="width: 30%"></div>
               <div class="t-bar gray"   style="width: 25%"></div>
             </div>
@@ -217,7 +249,7 @@
                   <h4>Update SQL Cert</h4>
                   <p>trustServerCertificate=true</p>
                 </div>
-                <i class="fas fa-check-circle check-icon"></i>
+                <i class="far fa-circle check-icon" style="color: #555;"></i>
               </div>
               <div class="task-row done">
                 <div class="t-icon"><i class="fas fa-cubes"></i></div>
@@ -225,7 +257,7 @@
                   <h4>3D Showroom UI</h4>
                   <p>Load .glb models</p>
                 </div>
-                <i class="fas fa-check-circle check-icon"></i>
+                <i class="far fa-circle check-icon" style="color: #555;"></i>
               </div>
               <div class="task-row">
                 <div class="t-icon"><i class="fas fa-headphones"></i></div>
@@ -243,6 +275,17 @@
                 </div>
                 <div class="empty-circle"></div>
               </div>
+              <div class="task-row">
+                <div class="t-icon"><i class="fas fa-book-open"></i></div>
+                <div class="t-text">
+                  <h4>Read System Design</h4>
+                  <p>Chapter 4</p>
+                </div>
+                <div class="empty-circle"></div>
+              </div>
+            </div>
+            <div style="margin-top: auto; padding-top: 20px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1);">
+              <a href="#" style="color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500;">View All Tasks <i class="fas fa-arrow-right"></i></a>
             </div>
           </div>
         </section>
