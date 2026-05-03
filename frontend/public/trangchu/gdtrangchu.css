@@ -1,10 +1,8 @@
 /* ============================================================
    DTLC — gdtrangchu.css
    Chỉ chứa styles riêng của trang Dashboard (trangchu.html).
-   Require: gdshared.css phải được import trước.
    ============================================================ */
 
-/* Định nghĩa màu phụ nếu gdshared chưa có */
 :root {
   --bg-main: #fcfcfc;
   --bg-sidebar: #f8f8f8;
@@ -18,100 +16,73 @@ html, body {
   background-color: var(--bg-main);
 }
 
-/* ── APP WRAPPER — Bố cục Flex ngang cho Sidebar + Main ── */
 .dtlc-wrapper {
   display: flex;
   width: 100%;
   height: 100%;
+  position: relative; /* Bắt buộc để Sidebar có thể float đè lên */
 }
 
-/* ── SIDEBAR ── */
+/* ── SIDEBAR (Thu gọn & Trượt ra) ── */
 .sidebar {
-  width: 260px;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  width: 86px;
   background: var(--bg-sidebar);
   display: flex;
   flex-direction: column;
-  padding: 30px 20px;
+  padding: 30px 15px;
   border-right: 1px solid var(--border-color);
-  animation: labelSlide 0.5s ease-out;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+  overflow-x: hidden;
+  white-space: nowrap;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 40px;
-  padding-left: 10px;
+.sidebar:hover {
+  width: 260px;
+  padding: 30px 20px;
+  box-shadow: 10px 0 30px rgba(0,0,0,0.08);
 }
+
+/* Hiệu ứng ẩn/hiện chữ mượt mà */
+.text-fade {
+  opacity: 0;
+  max-width: 0;      /* Ép chữ thu về 0px, không chiếm chỗ nữa */
+  overflow: hidden;  /* Giấu hẳn đi */
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.sidebar:hover .text-fade {
+  opacity: 1;
+  max-width: 200px;
+  transition: opacity 0.3s ease 0.1s;
+  pointer-events: auto;
+}
+
+.nav-links a i, .bottom-link i, .logo .spin-wrap {
+  min-width: 24px;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.logo { display: flex; align-items: center; gap: 15px; font-size: 1.5rem; font-weight: 700; margin-bottom: 40px; padding-left: 8px; }
 .spin-wrap { position: relative; width: 24px; height: 24px; color: var(--yellow); }
 .spin-fast { position: absolute; inset: 0; animation: timerRotate 2s linear infinite; }
 .spin-slow { position: absolute; inset: 0; animation: timerRotate 4s linear infinite reverse; opacity: 0.5;}
 
-.nav-links {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-}
+.nav-links { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.nav-links a { display: flex; align-items: center; gap: 15px; padding: 12px 12px; border-radius: 12px; color: var(--text-gray); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: all 0.2s; }
+.nav-links a:hover, .nav-links a.active { background: var(--card-dark); color: white; }
 
-.nav-links a {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 12px 15px;
-  border-radius: 12px;
-  color: var(--text-gray);
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
-  transition: all 0.2s;
-}
+.sidebar-bottom { display: flex; flex-direction: column; gap: 15px; }
+.bottom-link { display: flex; align-items: center; gap: 15px; color: var(--text-gray); text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 5px 12px; }
 
-.nav-links a:hover, .nav-links a.active {
-  background: var(--card-dark);
-  color: white;
-}
-
-.sidebar-bottom {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.bottom-link {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  color: var(--text-gray);
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.9rem;
-  padding: 5px 15px;
-}
-
-.user-profile-mini {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 15px;
-  margin-top: 10px;
-  border-top: 1px solid var(--border-color);
-  cursor: pointer;
-}
-
-.avatar-circle {
-  width: 40px;
-  height: 40px;
-  background: #e5e5e5;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #888;
-}
-
+.user-profile-mini { display: flex; align-items: center; gap: 15px; padding: 15px 8px; margin-top: 10px; border-top: 1px solid var(--border-color); cursor: pointer; }
+.avatar-circle { width: 40px; height: 40px; min-width: 40px; background: #e5e5e5; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #888; }
 .user-info h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 2px;}
 .user-info span { font-size: 0.75rem; color: var(--text-gray); }
 .arrow-icon { margin-left: auto; color: var(--text-gray); font-size: 0.8rem; }
@@ -124,315 +95,76 @@ html, body {
   display: flex;
   flex-direction: column;
   overflow-y: auto;
+  margin-left: 86px; /* Đẩy main sang phải bằng đúng width của sidebar thu gọn */
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1)
 }
 
+.sidebar:hover ~ .app-container {
+  margin-left: 260px; /* Đẩy main sang bằng đúng độ rộng của sidebar khi bung ra */
+}s
 /* ── HEADER ── */
-.hero-header {
-  margin-bottom: 25px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  animation: cardSlideUp 0.6s ease-out;
-}
+.hero-header { margin-bottom: 25px; display: flex; align-items: flex-end; justify-content: space-between; animation: cardSlideUp 0.6s ease-out; }
+.header-text h1 { font-size: 1.8rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 5px; }
+.header-text p { color: var(--text-gray); font-size: 0.9rem; }
 
-.header-text h1 {
-  font-size: 1.8rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  margin-bottom: 5px;
-}
-.header-text p {
-  color: var(--text-gray);
-  font-size: 0.9rem;
-}
+.number-group { display: flex; gap: 20px; animation: cardSlideUp 0.6s ease-out 0.2s both; }
+.num-box { display: flex; align-items: center; gap: 15px; background: var(--card-white); padding: 15px 20px; border-radius: var(--border-radius); border: 1px solid var(--border-color); min-width: 140px; }
+.box-icon { font-size: 1.4rem; color: var(--text-dark); }
+.num-val { font-size: 1.5rem; font-weight: 600; line-height: 1.1; color: var(--text-dark); animation: numberBounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.6s both; }
+.num-box p { font-size: 0.7rem; font-weight: 500; color: var(--text-gray); }
 
-/* Number group dạng Cards */
-.number-group {
-  display: flex;
-  gap: 20px;
-  animation: cardSlideUp 0.6s ease-out 0.2s both;
-}
-
-.num-box {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  background: var(--card-white);
-  padding: 15px 20px;
-  border-radius: var(--border-radius);
-  border: 1px solid var(--border-color);
-  min-width: 140px;
-  position: relative;
-}
-
-.box-icon {
-  font-size: 1.4rem;
-  color: var(--text-dark);
-}
-
-.num-val {
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.1;
-  color: var(--text-dark);
-  animation: numberBounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.6s both;
-}
-
-.num-box p {
-  font-size: 0.7rem;
-  font-weight: 500;
-  color: var(--text-gray);
-}
-
-/* ── PROGRESS OVERVIEW (Hàng ngang dưới Header) ── */
-.progress-overview-row {
-  display: flex;
-  gap: 40px;
-  background: var(--card-white);
-  padding: 20px 30px;
-  border-radius: var(--border-radius);
-  border: 1px solid var(--border-color);
-  margin-bottom: 25px;
-  animation: cardSlideUp 0.6s ease-out 0.15s both;
-}
-
-.prog-item { 
-  flex: 1; 
-}
-
-.prog-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.85rem;
-  font-weight: 500;
-  margin-bottom: 8px;
-  color: var(--text-dark);
-}
-
-.prog-bar {
-  height: 10px; /* Làm thanh mảnh hơn giống thiết kế */
-  border-radius: 10px;
-  background: #f0f0f0;
-  overflow: hidden;
-  position: relative;
-}
-
-.prog-bar div {
-  height: 100%;
-  border-radius: 10px;
-  animation: fillBar 1s ease-out forwards;
-}
-
+/* ── PROGRESS OVERVIEW ── */
+.progress-overview-row { display: flex; gap: 40px; background: var(--card-white); padding: 20px 30px; border-radius: var(--border-radius); border: 1px solid var(--border-color); margin-bottom: 25px; animation: cardSlideUp 0.6s ease-out 0.15s both; }
+.prog-item { flex: 1; }
+.prog-label { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 500; margin-bottom: 8px; color: var(--text-dark); }
+.prog-bar { height: 10px; border-radius: 10px; background: #f0f0f0; overflow: hidden; position: relative; }
+.prog-bar div { height: 100%; border-radius: 10px; animation: fillBar 1s ease-out forwards; }
 .prog-bar.dark div { background: var(--card-dark); }
 .prog-bar.yellow div { background: var(--yellow); }
-.prog-bar.light div { background: #d0d0d0; } /* Màu ghi sáng cho Code Focus */
+.prog-bar.light div { background: #d0d0d0; }
 
 /* ── BENTO LAYOUT ── */
-/* Điều chỉnh tỉ lệ chia 3 cột như bản vẽ mới */
-.bento-layout {
-  display: grid;
-  grid-template-columns: 1fr 1.8fr 1.1fr;
-  gap: 20px;
-  flex: 1;
-  min-height: 0;
-}
-
-.bento-col {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  height: 100%;
-}
-
-.bento-card {
-  background: var(--card-white);
-  border-radius: var(--border-radius);
-  border: 1px solid var(--border-color); /* Thêm viền nhẹ giống ảnh */
-  padding: 20px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.bento-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-}
+.bento-layout { display: grid; grid-template-columns: 1fr 1.8fr 1.1fr; gap: 20px; flex: 1; min-height: 0; }
+.bento-col { display: flex; flex-direction: column; gap: 20px; height: 100%; }
+.bento-card { background: var(--card-white); border-radius: var(--border-radius); border: 1px solid var(--border-color); padding: 20px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.bento-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); }
 
 /* --- Cột Trái --- */
-.profile-3d-card {
-  flex: 1.2;
-  padding: 0;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  border: none;
-  background: #f0f0f0;
-}
-
-.canvas-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ccc;
-}
-
-.profile-tag {
-  position: relative;
-  z-index: 2;
-  padding: 20px;
-  background: linear-gradient(transparent, rgba(0,0,0,0.8));
-  color: white;
-}
-
+.profile-3d-card { flex: 1.2; padding: 0; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; border: none; background: #f0f0f0; }
+.canvas-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #ccc; }
+.profile-tag { position: relative; z-index: 2; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; }
 .profile-tag h3 { font-size: 1.1rem; font-weight: 500; }
 .profile-tag p  { font-size: 0.75rem; color: rgba(255,255,255,0.8); margin-top: 5px; }
-
 .menu-card { padding: 15px 20px; }
-
-.menu-head {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 10px 0;
-}
-
-.device-row {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-top: 10px;
-  margin-bottom: 15px;
-}
-
+.menu-head { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; cursor: pointer; padding: 10px 0; }
+.device-row { display: flex; align-items: center; gap: 15px; margin-top: 10px; margin-bottom: 15px; }
 .dev-icon { font-size: 1.5rem; color: var(--text-dark); width: 30px; text-align: center; }
 .device-row h4 { font-size: 0.85rem; font-weight: 600; }
 .device-row p  { font-size: 0.75rem; color: var(--text-gray); }
 
 /* --- Cột Giữa --- */
-.center-top-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-/* Progress Focus Card */
+.center-top-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .progress-card { display: flex; flex-direction: column;}
-.main-stat {
-  font-size: 2rem;
-  font-weight: 600;
-  line-height: 1.2;
-  margin-top: 10px;
-}
+.main-stat { font-size: 2rem; font-weight: 600; line-height: 1.2; margin-top: 10px; }
 .main-stat span { font-size: 0.7rem; color: var(--text-gray); font-weight: 400; }
-
-.chart-bars {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  height: 80px;
-  margin-top: auto;
-  gap: 8px;
-}
-
+.chart-bars { display: flex; align-items: flex-end; justify-content: space-between; height: 80px; margin-top: auto; gap: 8px; }
 .bar { flex: 1; background: #f0f0f0; border-radius: 4px; }
 .bar.active { background: var(--yellow); position: relative; }
-.tooltip {
-  position: absolute;
-  top: -28px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--yellow);
-  font-size: 0.65rem;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-weight: 600;
-}
+.tooltip { position: absolute; top: -28px; left: 50%; transform: translateX(-50%); background: var(--yellow); font-size: 0.65rem; padding: 4px 8px; border-radius: 6px; font-weight: 600; }
 
-/* Tracker Card */
-.tracker-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.timer-ring {
-  width: 130px;
-  height: 130px;
-  border: 6px solid var(--yellow);
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  border-left-color: #f0f0f0;
-  transform: rotate(-45deg);
-  animation: timerRotate 8s linear infinite;
-  margin: auto 0;
-}
-
+.tracker-card { display: flex; flex-direction: column; align-items: center; }
+.timer-ring { width: 130px; height: 130px; border: 6px solid var(--yellow); border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; border-left-color: #f0f0f0; transform: rotate(-45deg); animation: timerRotate 8s linear infinite; margin: auto 0; }
 .timer-ring h2 { transform: rotate(45deg); font-size: 1.8rem; font-weight: 600; }
-
 .timer-actions { display: flex; gap: 15px; margin-top: auto; }
-.timer-actions button {
-  width: 40px;
-  height: 40px;
-  border: 1px solid #e0e0e0;
-  background: transparent;
-  border-radius: 50%;
-  cursor: pointer;
-}
+.timer-actions button { width: 40px; height: 40px; border: 1px solid #e0e0e0; background: transparent; border-radius: 50%; cursor: pointer; }
 
 /* Calendar */
-.cal-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.cal-week {
-  display: flex;
-  justify-content: space-between;
-  text-align: center;
-  border-bottom: 1px solid #f0f0f0;
-  padding-bottom: 15px;
-  margin-bottom: 15px;
-  font-size: 0.8rem;
-  color: var(--text-gray);
-}
-
-.cal-day {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px; /* Khoảng cách giữa thứ và ngày */
-}
-
-/* Style cho các con số ngày */
-.cal-day .date-num {
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-}
-
-/* Style riêng cho ngày đang chọn (active) */
-.cal-day.active {
-  color: var(--text-dark);
-  font-weight: 600;
-}
-
-.cal-day.active .date-num {
-  background: var(--yellow);
-}
-
+.cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.cal-week { display: flex; justify-content: space-between; text-align: center; border-bottom: 1px solid #f0f0f0; padding-bottom: 15px; margin-bottom: 15px; font-size: 0.8rem; color: var(--text-gray); }
+.cal-day { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cal-day .date-num { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.cal-day.active { color: var(--text-dark); font-weight: 600; }
+.cal-day.active .date-num { background: var(--yellow); }
 .cal-events { flex: 1; overflow-y: auto; }
 .event-line { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
 .time { font-size: 0.85rem; color: var(--text-gray); width: 45px; font-weight: 500; }
@@ -445,72 +177,31 @@ html, body {
 .target-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
 .target-head h3 { font-size: 1rem; font-weight: 600; }
 .target-head h2 { font-size: 1.6rem; font-weight: 600; animation: countUp 1.5s ease-out; }
-
 .target-bars { display: flex; gap: 8px; height: 32px; }
-.t-bar {
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  padding-left: 10px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  animation: fillBar 1.2s ease-out forwards;
-}
+.t-bar { border-radius: 8px; display: flex; align-items: center; padding-left: 10px; font-size: 0.75rem; font-weight: 500; animation: fillBar 1.2s ease-out forwards; }
 .t-bar.yellow { background: var(--yellow); color: var(--text-dark); }
 .t-bar.dark   { background: var(--card-dark); }
 .t-bar.gray   { background: #f0f0f0; }
 
-.dark-mode {
-  background: var(--card-dark);
-  color: white;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
+.dark-mode { background: var(--card-dark); color: white; flex: 1; display: flex; flex-direction: column; }
 .task-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
 .task-head h3 { font-size: 1rem; font-weight: 500; color: white; }
 .task-head h2 { font-size: 1.8rem; font-weight: 600; }
-
 .task-list { display: flex; flex-direction: column; gap: 18px; }
 .task-row { display: flex; align-items: center; gap: 15px; cursor: pointer; transition: opacity 0.2s; }
 .task-row:hover { opacity: 0.8; }
-
-.t-icon {
-  width: 35px;
-  height: 35px;
-  background: rgba(255,255,255,0.05);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
-}
-
+.t-icon { width: 35px; height: 35px; background: rgba(255,255,255,0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
 .t-text { flex: 1; }
 .t-text h4 { font-size: 0.85rem; font-weight: 500; margin-bottom: 3px; }
 .t-text p  { font-size: 0.7rem; color: rgba(255,255,255,0.5); }
 .done .t-text h4 { color: rgba(255,255,255,0.4); text-decoration: line-through; }
-
 .check-icon { font-size: 1.1rem; }
-.empty-circle {
-  width: 16px;
-  height: 16px;
-  border: 2px solid rgba(255,255,255,0.2);
-  border-radius: 50%;
-}
+.empty-circle { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.2); border-radius: 50%; }
 
-.icon-btn {
-  border: 1px solid #e0e0e0;
-  background: transparent;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  cursor: pointer;
-}
+.icon-btn { border: 1px solid #e0e0e0; background: transparent; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
 .right-up { transform: rotate(45deg); }
 
-/* ── KEYFRAMES (Giữ nguyên toàn bộ từ bản cũ) ── */
+/* ── KEYFRAMES ── */
 @keyframes cardSlideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fillBar { from { width: 0; } }
 @keyframes timerRotate { from { transform: rotate(-45deg); } to { transform: rotate(315deg); } }
@@ -519,3 +210,75 @@ html, body {
 @keyframes countUp { from { opacity: 0; } to { opacity: 1; } }
 @keyframes labelSlide { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes numberBounce { 0% { transform: scale(0.5); opacity: 0; } 60% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
+
+
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  /* Màu sắc từ bản thiết kế của bạn */
+  --color-bg-main: #fcfcfc;
+  --color-bg-sidebar: #f8f8f8;
+  --color-border-color: #f0f0f0;
+  --color-yellow: #fbbc04;
+  --color-text-gray: #717171;
+  --color-text-dark: #1a1a1a;
+  --color-card-white: #ffffff;
+  --color-card-dark: #1a1a1a;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-main text-text-dark overflow-hidden h-screen w-screen;
+  }
+}
+
+/* FIX: Căn giữa vòng tròn xoay logo */
+.spin-wrap {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  @apply flex items-center justify-center text-yellow;
+}
+
+.spin-fast, .spin-slow {
+  position: absolute;
+  /* Đảm bảo icon font-awesome hoặc lucide-react luôn ở giữa */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.spin-fast { animation: timerRotate 2s linear infinite; }
+.spin-slow { animation: timerRotate 4s linear infinite reverse; opacity: 0.5; }
+
+@keyframes timerRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Sidebar transitions (Hiệu ứng chữ trượt ra) */
+.text-fade {
+  @apply opacity-0 max-w-0 overflow-hidden transition-all duration-300 pointer-events-none;
+}
+
+/* Khi sidebar được hover (trạng thái mở rộng) */
+aside:hover .text-fade {
+  @apply opacity-100 max-w-[200px] pointer-events-auto ml-3;
+}
+
+/* Hiệu ứng Bento Box */
+@keyframes cardSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-bento {
+  animation: cardSlideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}

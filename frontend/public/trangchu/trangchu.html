@@ -12,36 +12,36 @@
 <body>
 
   <div class="dtlc-wrapper">
-    
-    <!-- ======== SIDEBAR (Mới chuyển từ Top Nav) ======== -->
+
+    <!-- ======== SIDEBAR (Thu gọn & Trượt ra khi hover) ======== -->
     <aside class="sidebar">
       <div class="logo">
         <div class="spin-wrap">
           <i class="fas fa-circle-notch spin-fast"></i>
           <i class="fas fa-circle-notch spin-slow"></i>
         </div>
-        <span>DTLC</span>
+        <span class="text-fade">DTLC</span>
       </div>
 
       <div class="nav-links">
-        <a href="trangchu.html" class="active"><i class="fas fa-th-large"></i> Dashboard</a>
-        <a href="health.html"><i class="far fa-heart"></i> Health</a>
-        <a href="#"><i class="fas fa-graduation-cap"></i> Study Hub</a>
-        <a href="#"><i class="fas fa-laptop"></i> Devices</a>
-        <a href="#"><i class="far fa-check-square"></i> Projects</a>
-        <a href="#"><i class="far fa-calendar-alt"></i> Calendar</a>
+        <a href="trangchu.html" class="active"><i class="fas fa-th-large"></i> <span class="text-fade">Dashboard</span></a>
+        <a href="health.html"><i class="far fa-heart"></i> <span class="text-fade">Health</span></a>
+        <a href="#"><i class="fas fa-graduation-cap"></i> <span class="text-fade">Study Hub</span></a>
+        <a href="#"><i class="fas fa-laptop"></i> <span class="text-fade">Devices</span></a>
+        <a href="#"><i class="far fa-check-square"></i> <span class="text-fade">Projects</span></a>
+        <a href="#"><i class="far fa-calendar-alt"></i> <span class="text-fade">Calendar</span></a>
       </div>
 
       <div class="sidebar-bottom">
-        <a href="#" class="bottom-link"><i class="fas fa-cog"></i> Settings</a>
-        <a href="#" class="bottom-link"><i class="far fa-bell"></i> Notifications</a>
+        <a href="#" class="bottom-link"><i class="fas fa-cog"></i> <span class="text-fade">Settings</span></a>
+        <a href="#" class="bottom-link"><i class="far fa-bell"></i> <span class="text-fade">Notifications</span></a>
         <div class="user-profile-mini">
           <div class="avatar-circle"><i class="fas fa-user"></i></div>
-          <div class="user-info">
+          <div class="user-info text-fade">
             <h4>Toàn</h4>
             <span>View Profile</span>
           </div>
-          <i class="fas fa-chevron-right arrow-icon"></i>
+          <i class="fas fa-chevron-right arrow-icon text-fade"></i>
         </div>
       </div>
     </aside>
@@ -80,7 +80,7 @@
         </div>
       </header>
 
-      <!-- ======== PROGRESS OVERVIEW (Chuyển thành hàng ngang) ======== -->
+      <!-- ======== PROGRESS OVERVIEW ======== -->
       <div class="progress-overview-row">
         <div class="prog-item">
           <div class="prog-label">
@@ -108,7 +108,7 @@
       <!-- ======== BENTO LAYOUT ======== -->
       <main class="bento-layout">
 
-        <!-- CỘT TRÁI: Profile & Devices -->
+        <!-- CỘT TRÁI -->
         <section class="bento-col col-left">
           <div class="bento-card profile-3d-card">
             <div class="canvas-placeholder">
@@ -152,9 +152,8 @@
           </div>
         </section>
 
-        <!-- CỘT GIỮA: Focus, Tracker & Schedule -->
+        <!-- CỘT GIỮA -->
         <section class="bento-col col-center">
-          <!-- Hàng trên của cột giữa -->
           <div class="center-top-row">
             <div class="bento-card progress-card">
               <div class="card-title">
@@ -187,7 +186,6 @@
             </div>
           </div>
 
-          <!-- Hàng dưới của cột giữa (Lịch) -->
           <div class="bento-card calendar-card" style="flex: 1;">
             <div class="cal-nav">
               <div style="display: flex; align-items: center; gap: 10px;">
@@ -201,6 +199,8 @@
               </div>
               <button style="border: 1px solid #e0e0e0; background: transparent; padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; cursor: pointer;">View Calendar</button>
             </div>
+            
+            <!-- Phần lịch đã được Fix lỗi -->
             <div class="cal-week">
               <div class="cal-day"><span>Mon</span><span class="date-num">22</span></div>
               <div class="cal-day"><span>Tue</span><span class="date-num">23</span></div>
@@ -210,6 +210,7 @@
               <div class="cal-day"><span>Sat</span><span class="date-num">27</span></div>
               <div class="cal-day"><span>Sun</span><span class="date-num">28</span></div>
             </div>
+
             <div class="cal-events">
               <div class="event-line">
                 <span class="time">15:00</span>
@@ -223,7 +224,7 @@
           </div>
         </section>
 
-        <!-- CỘT PHẢI: Target & Tasks -->
+        <!-- CỘT PHẢI -->
         <section class="bento-col col-right">
           <div class="bento-card target-card">
             <div class="target-head">
