@@ -80,9 +80,7 @@ html, body {
 }
 
 .left-content {
-  /* Gọi hiệu ứng nhấp nhô kéo dài 6s */
   animation: floatingForm 6s ease-in-out infinite;
-  /* Trễ 3s để chuyển động lệch nhịp (bập bênh) với form bên phải */
   animation-delay: -3s; 
 }
 
